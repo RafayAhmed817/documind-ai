@@ -96,9 +96,7 @@ class RAGService:
         if not self.settings.google_api_key:
             raise RuntimeError("Google API key is not configured")
 
-        matches = self.store.similarity_search(
-            question, k=k, filter={"doc_id": document_id}
-        )
+        matches = self.retrieve(question, document_id, k)
         if not matches:
             return {
                 "answer": "No matching documents found. Upload a PDF first.",
@@ -128,3 +126,12 @@ class RAGService:
             for d in matches
         ]
         return {"answer": answer, "sources": sources}
+
+    def retrieve(self, question: str, document_id: str, k: int = 4) -> list[Document]:
+        if k < 1:
+            raise ValueError("k must be at least 1")
+        return self.store.similarity_search(
+            question,
+            k=k,
+            filter={"doc_id": document_id},
+        )

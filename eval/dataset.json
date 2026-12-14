@@ -1,0 +1,12 @@
+[
+  {"question": "Where is Nurpur located?", "expected_pages": [2]},
+  {"question": "Who founded Nurpur and in which year?", "expected_pages": [2]},
+  {"question": "What is the main crop grown in Nurpur?", "expected_pages": [2]},
+  {"question": "Who started the mobile library and when?", "expected_pages": [3]},
+  {"question": "How many books can a child borrow under the Two-Week Rule?", "expected_pages": [3]},
+  {"question": "How many book loans did the mobile library record in 2023?", "expected_pages": [3]},
+  {"question": "How much water can the rainwater collection tank hold?", "expected_pages": [4]},
+  {"question": "How was the construction of the water tank funded?", "expected_pages": [4]},
+  {"question": "What activities are included in the Neem Mela?", "expected_pages": [5]},
+  {"question": "What are the three lessons taught by the story of Nurpur?", "expected_pages": [6]}
+]

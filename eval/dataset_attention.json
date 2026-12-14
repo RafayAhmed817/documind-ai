@@ -1,0 +1,14 @@
+[
+  {"question": "What BLEU score does the model achieve on the WMT 2014 English-to-German task?", "expected_pages": [1, 8]},
+  {"question": "How many identical layers are in the encoder and decoder stacks?", "expected_pages": [3]},
+  {"question": "How is Scaled Dot-Product Attention computed?", "expected_pages": [4]},
+  {"question": "Why are the dot products scaled by the square root of dk?", "expected_pages": [4]},
+  {"question": "How many parallel attention heads does the model use?", "expected_pages": [5]},
+  {"question": "What is the inner-layer dimensionality of the feed-forward network?", "expected_pages": [5]},
+  {"question": "Which functions are used for positional encoding?", "expected_pages": [6]},
+  {"question": "What hardware was used to train the models?", "expected_pages": [7]},
+  {"question": "Which optimizer was used and how many warmup steps?", "expected_pages": [7]},
+  {"question": "What value of label smoothing was used during training?", "expected_pages": [8]},
+  {"question": "How well did the Transformer perform on English constituency parsing?", "expected_pages": [9, 10]},
+  {"question": "Where is the code used to train and evaluate the models available?", "expected_pages": [10]}
+]

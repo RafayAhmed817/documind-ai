@@ -1,8 +1,39 @@
+# Secrets
 .env
-.venv
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
 venv/
+env/
+
+# Python cache
 __pycache__/
-.pytest_cache/
 *.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local vector database, uploads and model cache
 data/
+chroma_db/
+models/
+.cache/
+
+# PDFs (only the small fictional sample used for evaluation is committed)
 *.pdf
+!eval/Nurpur_Small_Book.pdf
+
+# Generated evaluation reports
+eval/report*.json
+
+# Personal notes
+PROGRESS.md
+CLAUDE.md
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
