@@ -5,7 +5,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
-
+from app.config import get_settings
 from app.rag import RAGService
 from app.evaluation import evaluate_retrieval, random_baseline
 
@@ -16,10 +16,11 @@ def main():
                         help="PDF the dataset was written for")
     parser.add_argument("--k", type=int, default=4)
     parser.add_argument("--dataset", default=str(PROJECT_ROOT / "eval" / "dataset.json"))
+    parser.add_argument("--mode", default="vector", choices=["vector", "filtered", "hybrid"])
     args = parser.parse_args()
 
     dataset = json.loads(Path(args.dataset).read_text(encoding="utf-8"))
-    rag = RAGService()
+    rag = RAGService(get_settings().model_copy(update={"retrieval_mode": args.mode}))
     pdf_path = Path(args.pdf)
     document_id = rag.ingest(pdf_path.read_bytes(), pdf_path.name)["document_id"]
 
@@ -43,7 +44,9 @@ def main():
     print(f"{'hit rate':<14}{report['hit_rate']:>8.2f}")
     print(f"{'MRR':<14}{report['mrr']:>8.2f}")
 
-    out = PROJECT_ROOT / "eval" / f"report_{pdf_path.stem}_k{args.k}.json"
+    print(f"Mode: {args.mode}   bibliography chunks found: {len(rag.reference_chunks(document_id))}")
+    suffix = "" if args.mode == "vector" else f"_{args.mode}"
+    out = PROJECT_ROOT / "eval" / f"report_{pdf_path.stem}_k{args.k}{suffix}.json"
     out.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print("\nReport saved:", out)
 

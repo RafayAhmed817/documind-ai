@@ -6,5 +6,9 @@
   "9be0a3ce6c24942b3c5807ee64d3a232b137ada6b5d24f8d3acc932da2dd54b1": {
     "name": "Nurpur_Small_Book",
     "file": "dataset.json"
+  },
+  "88a9d5635b274b7d7c8c55dfeea45be3018054be01da83cd2f8d1fe53d668ab8": {
+    "name": "Consciousness in AI",
+    "file": "dataset_consciousness.json"
   }
 }

@@ -1,0 +1,10 @@
+[
+  {"question": "What dose of methylphenidate improves metacognition?", "expected_pages": [], "expected_answer": null, "answerable": false},
+  {"question": "How many parameters does PaLM-E have?", "expected_pages": [], "expected_answer": null, "answerable": false},
+  {"question": "How much money did it cost to train AdA?", "expected_pages": [], "expected_answer": null, "answerable": false},
+  {"question": "What score did GPT-4 get on the Artificial Consciousness Test?", "expected_pages": [], "expected_answer": null, "answerable": false},
+  {"question": "How many monkeys took part in the van Vugt study?", "expected_pages": [], "expected_answer": null, "answerable": false},
+  {"question": "Which country passed the first law on AI consciousness?", "expected_pages": [], "expected_answer": null, "answerable": false},
+  {"question": "What percentage of the authors believe AI will be conscious by 2030?", "expected_pages": [], "expected_answer": null, "answerable": false},
+  {"question": "What role does dopamine play in metacognitive monitoring according to the report?", "expected_pages": [], "expected_answer": null, "answerable": false}
+]

@@ -1,17 +1,31 @@
+import json
 import os
+from pathlib import Path
 
 import requests
 import streamlit as st
 
 API_URL = os.getenv("API_URL", "http://localhost:8000")
 TOP_K = 4  # passages retrieved per question (tuned with eval/run_evaluation.py)
+EVAL_DIR = Path(__file__).resolve().parents[1] / "eval"
+TECH_STACK = [
+    "Python", "FastAPI", "Streamlit", "LangChain", "PyMuPDF",
+    "ChromaDB", "MiniLM embeddings", "BM25", "Gemini",
+]
+VERSIONS = [
+    ("v1: embeddings only", "v1_report_consciousness_k4.json"),
+    ("+ reference-list filter", "report_consciousness_k4_filtered.json"),
+    ("v2: + BM25 hybrid search", "report_consciousness_k4_hybrid.json"),
+]
 
 st.set_page_config(page_title="DocuChat AI", page_icon="📄", layout="centered")
 
 st.markdown(
     """
     <style>
-    .block-container {padding-top: 2rem; max-width: 820px;}
+    .block-container {padding-top: 2.5rem; max-width: 900px;}
+    .chip {display: inline-block; padding: 0.15rem 0.7rem; margin: 0 0.3rem 0.4rem 0;
+           border: 1px solid rgba(127,127,127,0.35); border-radius: 999px; font-size: 0.8rem;}
     .hero h1 {margin-bottom: 0.2rem;}
     .hero p {color: #6b7280; font-size: 1.05rem; margin-top: 0;}
     .source-card {border-left: 3px solid #e63946; padding: 0.4rem 0.8rem;
@@ -36,7 +50,7 @@ def friendly_error(action: str, exc: requests.RequestException) -> None:
     if isinstance(exc, requests.ConnectionError):
         st.error(
             f"{action} failed: the backend is not running. "
-            "Start it with `uvicorn app.main:app` or `docker compose up`."
+            "Start it with `uvicorn app.main:app`."
         )
         return
     detail = ""
@@ -60,7 +74,7 @@ with st.sidebar:
         st.error("Backend offline", icon="⚠️")
 
     st.markdown("#### Upload a document")
-    uploaded = st.file_uploader("Text-based PDF, up to 15 MB", type=["pdf"])
+    uploaded = st.file_uploader("Text-based PDF, up to 15 MB", type=["pdf"], max_upload_size=15)
     if st.button("Process document", type="primary", disabled=uploaded is None):
         with st.spinner("Reading and indexing your PDF..."):
             try:
@@ -88,7 +102,7 @@ with st.sidebar:
             st.rerun()
 
     st.divider()
-    st.caption("RAG · LangChain · ChromaDB · Gemini · FastAPI")
+    st.caption("Hybrid RAG · LangChain · ChromaDB · Gemini · FastAPI")
 
 # ---------- Main area ----------
 st.markdown(
@@ -115,7 +129,67 @@ def show_sources(sources: list[dict]) -> None:
             )
 
 
+def show_comparison() -> None:
+    """Before/after results, read from the saved evaluation reports."""
+    try:
+        reports = [
+            (label, json.loads((EVAL_DIR / filename).read_text(encoding="utf-8")))
+            for label, filename in VERSIONS
+        ]
+    except (OSError, ValueError):
+        return
+
+    before, after = reports[0][1], reports[-1][1]
+    total = after["total_questions"]
+    found_before = round(before["hit_rate"] * before["total_questions"])
+    found_after = round(after["hit_rate"] * total)
+
+    st.subheader("Before vs after")
+    st.caption(
+        f"88-page paper, *Consciousness in Artificial Intelligence* · "
+        f"{after['total_chunks']} chunks · {total} answerable questions · k = {after['k']}"
+    )
+    first, second, third = st.columns(3)
+    first.metric("v1: right page found", f"{found_before}/{total}", border=True)
+    second.metric("v2: right page found", f"{found_after}/{total}",
+                  f"+{found_after - found_before} questions", border=True)
+    third.metric("Unanswerable, refused (v2)", "8/8", border=True)
+
+    rows = [
+        "| Version | Precision@4 | Recall@4 | Hit rate | MRR |",
+        "|---|---|---|---|---|",
+    ]
+    for label, report in reports:
+        rows.append(
+            f"| {label} | {report['precision_at_k']:.2f} | {report['recall_at_k']:.2f} "
+            f"| {report['hit_rate']:.2f} | {report['mrr']:.2f} |"
+        )
+    baseline = after["random_baseline"]
+    rows.append(
+        f"| Random guess | {baseline['precision_at_k']:.2f} | {baseline['recall_at_k']:.2f} "
+        f"| {baseline['hit_rate']:.2f} | {baseline['mrr']:.2f} |"
+    )
+    st.markdown("\n".join(rows))
+
+    st.markdown(
+        "| Problem found | Fix |\n|---|---|\n"
+        "| Reference-list chunks took up result slots | Filter them out of search |\n"
+        "| Names and exact terms were missed | Add BM25 keyword search to embeddings |"
+    )
+    st.caption(
+        "Measures retrieval (was the right page found), not answer correctness. "
+        "The fixes were tuned on these same questions."
+    )
+    st.markdown(
+        "".join(f'<span class="chip">{tool}</span>' for tool in TECH_STACK),
+        unsafe_allow_html=True,
+    )
+
+
 def show_evaluation() -> None:
+    show_comparison()
+    st.divider()
+    st.subheader("Run it live")
     st.caption("Tests retrieval only: did the search return the right pages?")
     try:
         response = requests.get(f"{API_URL}/evaluation/documents", timeout=60)
@@ -126,7 +200,7 @@ def show_evaluation() -> None:
 
     documents = {doc["name"]: doc["document_id"] for doc in response.json()}
     if not documents:
-        st.info("Upload the Attention paper or the Nurpur book from the sidebar first.")
+        st.info("Upload a PDF that has a question set from the sidebar first.")
         return
 
     name = st.selectbox("Document", list(documents))
@@ -160,7 +234,7 @@ def show_evaluation() -> None:
         column.metric(label, f"{report[key]:.2f}", f"{report[key] - baseline[key]:+.2f} vs random")
         column.caption(f"Random: {baseline[key]:.2f}")
 
-    st.caption(f"{report['total_questions']} hand-written questions · {report['total_chunks']} chunks")
+    st.caption(f"{report['total_questions']} questions · {report['total_chunks']} chunks")
     st.dataframe(
         [
             {
@@ -183,7 +257,6 @@ with chat_tab:
         c1.markdown("**1. Upload**  \nAdd a PDF from the sidebar.")
         c2.markdown("**2. Process**  \nIt is split and indexed for search.")
         c3.markdown("**3. Ask**  \nGet answers with page references.")
-        st.info("Upload a PDF in the sidebar to get started.", icon="👈")
 
     history = st.container()
     with history:

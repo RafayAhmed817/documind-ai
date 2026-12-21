@@ -1,0 +1,537 @@
+{
+  "document_id": "88a9d5635b274b7d7c8c55dfeea45be3018054be01da83cd2f8d1fe53d668ab8",
+  "k": 4,
+  "total_questions": 32,
+  "precision_at_k": 0.4375,
+  "recall_at_k": 0.90625,
+  "hit_rate": 0.96875,
+  "mrr": 0.8385416666666666,
+  "results": [
+    {
+      "question": "What does indicator property HOT-2 say?",
+      "expected_pages": [
+        5,
+        31,
+        46
+      ],
+      "retrieved_pages": [
+        38,
+        47,
+        31,
+        46
+      ],
+      "precision": 0.5,
+      "recall": 0.6666666666666666,
+      "hit": 1.0,
+      "reciprocal_rank": 0.3333333333333333
+    },
+    {
+      "question": "Do the authors think any existing AI system is conscious?",
+      "expected_pages": [
+        1,
+        4,
+        6
+      ],
+      "retrieved_pages": [
+        6,
+        47,
+        47,
+        68
+      ],
+      "precision": 0.25,
+      "recall": 0.3333333333333333,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Why was integrated information theory left out of the report?",
+      "expected_pages": [
+        5,
+        33
+      ],
+      "retrieved_pages": [
+        5,
+        33,
+        38,
+        35
+      ],
+      "precision": 0.5,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "In the neural version of global workspace theory, is being broadcast gradual or all-or-nothing?",
+      "expected_pages": [
+        23
+      ],
+      "retrieved_pages": [
+        51,
+        23,
+        30,
+        23
+      ],
+      "precision": 0.5,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "question": "How long after a stimulus appears does the widespread brain activity linked to conscious perception arise?",
+      "expected_pages": [
+        24
+      ],
+      "retrieved_pages": [
+        24,
+        29,
+        25,
+        71
+      ],
+      "precision": 0.25,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "What food is used as an example of a material that could not run the computations needed for consciousness?",
+      "expected_pages": [
+        13
+      ],
+      "retrieved_pages": [
+        42,
+        13,
+        26,
+        43
+      ],
+      "precision": 0.25,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "question": "What is Birch's objection to using the theory-heavy approach on animals?",
+      "expected_pages": [
+        17
+      ],
+      "retrieved_pages": [
+        17,
+        18,
+        18,
+        18
+      ],
+      "precision": 0.25,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "What does Schneider's test require an AI system to demonstrate?",
+      "expected_pages": [
+        18
+      ],
+      "retrieved_pages": [
+        18,
+        18,
+        18,
+        69
+      ],
+      "precision": 0.75,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "What is the advantage of no-report paradigms?",
+      "expected_pages": [
+        15
+      ],
+      "retrieved_pages": [
+        15,
+        15,
+        55,
+        55
+      ],
+      "precision": 0.5,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "What is metacognitive sensitivity?",
+      "expected_pages": [
+        15
+      ],
+      "retrieved_pages": [
+        15,
+        36,
+        5,
+        31
+      ],
+      "precision": 0.25,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "According to perceptual reality monitoring theory, when does a perception become conscious?",
+      "expected_pages": [
+        30,
+        31
+      ],
+      "retrieved_pages": [
+        31,
+        32,
+        31,
+        19
+      ],
+      "precision": 0.5,
+      "recall": 0.5,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "What did Lau and Passingham find in their 2006 masking experiment?",
+      "expected_pages": [
+        30
+      ],
+      "retrieved_pages": [
+        30,
+        10,
+        71,
+        31
+      ],
+      "precision": 0.25,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "According to quality space theory, what must you implicitly grasp to consciously experience the red of a tulip?",
+      "expected_pages": [
+        32
+      ],
+      "retrieved_pages": [
+        32,
+        16,
+        32,
+        16
+      ],
+      "precision": 0.5,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "How is the attention schema similar to the body schema?",
+      "expected_pages": [
+        33
+      ],
+      "retrieved_pages": [
+        33,
+        33,
+        55,
+        55
+      ],
+      "precision": 0.5,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Which midbrain region builds a model of the organism's position and movement in space?",
+      "expected_pages": [
+        35
+      ],
+      "retrieved_pages": [
+        35,
+        35,
+        35,
+        41
+      ],
+      "precision": 0.75,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Why is unlimited associative learning not included in the list of indicators?",
+      "expected_pages": [
+        37
+      ],
+      "retrieved_pages": [
+        36,
+        35,
+        36,
+        37
+      ],
+      "precision": 0.25,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 0.25
+    },
+    {
+      "question": "In the table of UAL hallmarks, what must the flexible value system be capable of?",
+      "expected_pages": [
+        36
+      ],
+      "retrieved_pages": [
+        36,
+        35,
+        38,
+        37
+      ],
+      "precision": 0.25,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Which three conditions do the authors add to Russell and Norvig's definition of an agent?",
+      "expected_pages": [
+        39
+      ],
+      "retrieved_pages": [
+        39,
+        39,
+        39,
+        43
+      ],
+      "precision": 0.75,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Which game-playing AI is given as an example of an agent without a body?",
+      "expected_pages": [
+        40,
+        41
+      ],
+      "retrieved_pages": [
+        40,
+        40,
+        6,
+        40
+      ],
+      "precision": 0.75,
+      "recall": 0.5,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Why does Godfrey-Smith doubt that artificial systems can be conscious?",
+      "expected_pages": [
+        42
+      ],
+      "retrieved_pages": [
+        67,
+        11,
+        37,
+        14
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "hit": 0.0,
+      "reciprocal_rank": 0.0
+    },
+    {
+      "question": "Which patients are mentioned as evidence that experience may not need to be integrated over time?",
+      "expected_pages": [
+        44
+      ],
+      "retrieved_pages": [
+        44,
+        44,
+        45,
+        36
+      ],
+      "precision": 0.5,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Which other indicators does PP-1 entail?",
+      "expected_pages": [
+        46
+      ],
+      "retrieved_pages": [
+        34,
+        46,
+        48,
+        45
+      ],
+      "precision": 0.25,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "question": "What weakness was found in DALL-E 2?",
+      "expected_pages": [
+        48
+      ],
+      "retrieved_pages": [
+        48,
+        59,
+        55,
+        8
+      ],
+      "precision": 0.25,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Which optical illusion does PredNet respond to?",
+      "expected_pages": [
+        49
+      ],
+      "retrieved_pages": [
+        49,
+        16,
+        49,
+        32
+      ],
+      "precision": 0.5,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Why do attractor dynamics limit the capacity of a workspace?",
+      "expected_pages": [
+        50
+      ],
+      "retrieved_pages": [
+        50,
+        50,
+        51,
+        26
+      ],
+      "precision": 0.5,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Which part of a GAN resembles the higher-order monitoring mechanism?",
+      "expected_pages": [
+        54
+      ],
+      "retrieved_pages": [
+        54,
+        54,
+        54,
+        46
+      ],
+      "precision": 0.75,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "How large was the neural network in Wilterson and Graziano's ball-catching system?",
+      "expected_pages": [
+        55
+      ],
+      "retrieved_pages": [
+        55,
+        55,
+        21,
+        55
+      ],
+      "precision": 0.75,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "What is the more fundamental problem with claiming that Transformers have a global workspace?",
+      "expected_pages": [
+        59
+      ],
+      "retrieved_pages": [
+        60,
+        59,
+        58,
+        25
+      ],
+      "precision": 0.25,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "question": "What is the clearest missing element of the global workspace in the Perceiver?",
+      "expected_pages": [
+        60
+      ],
+      "retrieved_pages": [
+        58,
+        24,
+        6,
+        60
+      ],
+      "precision": 0.25,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 0.25
+    },
+    {
+      "question": "How many degrees of freedom did the simulated rat body have?",
+      "expected_pages": [
+        62
+      ],
+      "retrieved_pages": [
+        62,
+        42,
+        62,
+        62
+      ],
+      "precision": 0.75,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Of PaLM-E, the virtual rodent and AdA, which is most likely to count as embodied?",
+      "expected_pages": [
+        63
+      ],
+      "retrieved_pages": [
+        63,
+        43,
+        63,
+        62
+      ],
+      "precision": 0.5,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Who called for a moratorium on work that could lead to conscious AI?",
+      "expected_pages": [
+        68
+      ],
+      "retrieved_pages": [
+        68,
+        65,
+        66,
+        65
+      ],
+      "precision": 0.25,
+      "recall": 1.0,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    }
+  ],
+  "random_baseline": {
+    "precision_at_k": 0.0149609375,
+    "recall_at_k": 0.05075520833333333,
+    "hit_rate": 0.059375,
+    "mrr": 0.0305078125
+  },
+  "total_chunks": 384
+}

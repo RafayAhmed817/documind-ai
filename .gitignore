@@ -26,6 +26,12 @@ models/
 
 # Generated evaluation reports
 eval/report*.json
+# ...except the ones behind the before/after table in the UI
+!eval/report_consciousness_k4_filtered.json
+!eval/report_consciousness_k4_hybrid.json
+
+# Full text extracted from third-party papers
+eval/*_pages.txt
 
 # Personal notes
 PROGRESS.md

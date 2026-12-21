@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     chunk_size: int = 900
     chunk_overlap: int = 150
     max_upload_mb: int = 15
+    retrieval_mode: str = "hybrid"
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 

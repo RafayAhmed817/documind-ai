@@ -11,6 +11,8 @@ langchain-google-genai
 langchain-huggingface
 chromadb
 sentence-transformers
+rank-bm25
+numpy
 streamlit
 requests
 pytest
