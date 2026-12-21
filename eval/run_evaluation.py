@@ -1,22 +1,25 @@
+"""Evaluate retrieval from the command line and save a JSON report."""
 import argparse
 import json
 import sys
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+EVAL_DIR = PROJECT_ROOT / "eval"
 sys.path.insert(0, str(PROJECT_ROOT))
-from app.config import get_settings
-from app.rag import RAGService
-from app.evaluation import evaluate_retrieval, random_baseline
+
+from app.config import get_settings  # noqa: E402
+from app.evaluation import evaluate_retrieval, random_baseline  # noqa: E402
+from app.rag import RAGService  # noqa: E402
 
 
 def main():
     parser = argparse.ArgumentParser(description="Evaluate retrieval quality")
-    parser.add_argument("--pdf", default=str(PROJECT_ROOT / "eval" / "Nurpur_Small_Book.pdf"),
+    parser.add_argument("--pdf", default=str(EVAL_DIR / "Nurpur_Small_Book.pdf"),
                         help="PDF the dataset was written for")
-    parser.add_argument("--k", type=int, default=4)
-    parser.add_argument("--dataset", default=str(PROJECT_ROOT / "eval" / "dataset.json"))
-    parser.add_argument("--mode", default="vector", choices=["vector", "filtered", "hybrid"])
+    parser.add_argument("--dataset", default=str(EVAL_DIR / "dataset.json"))
+    parser.add_argument("--k", type=int, default=4, help="chunks retrieved per question")
+    parser.add_argument("--mode", default="hybrid", choices=["vector", "filtered", "hybrid"])
     args = parser.parse_args()
 
     dataset = json.loads(Path(args.dataset).read_text(encoding="utf-8"))
@@ -37,16 +40,13 @@ def main():
               f"expected={r['expected_pages']} got={r['retrieved_pages']}  {r['question']}")
 
     base = report["random_baseline"]
-    print(f"\nChunks in document: {len(all_pages)}   k={args.k}")
+    print(f"\nMode: {args.mode}   chunks: {len(all_pages)}   k={args.k}")
     print(f"{'metric':<14}{'RAG':>8}{'random':>9}")
-    print(f"{'precision@k':<14}{report['precision_at_k']:>8.2f}{base['precision_at_k']:>9.2f}")
-    print(f"{'recall@k':<14}{report['recall_at_k']:>8.2f}{base['recall_at_k']:>9.2f}")
-    print(f"{'hit rate':<14}{report['hit_rate']:>8.2f}")
-    print(f"{'MRR':<14}{report['mrr']:>8.2f}")
+    for label, key in [("precision@k", "precision_at_k"), ("recall@k", "recall_at_k"),
+                       ("hit rate", "hit_rate"), ("MRR", "mrr")]:
+        print(f"{label:<14}{report[key]:>8.2f}{base[key]:>9.2f}")
 
-    print(f"Mode: {args.mode}   bibliography chunks found: {len(rag.reference_chunks(document_id))}")
-    suffix = "" if args.mode == "vector" else f"_{args.mode}"
-    out = PROJECT_ROOT / "eval" / f"report_{pdf_path.stem}_k{args.k}{suffix}.json"
+    out = EVAL_DIR / f"report_{pdf_path.stem}_k{args.k}_{args.mode}.json"
     out.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print("\nReport saved:", out)
 

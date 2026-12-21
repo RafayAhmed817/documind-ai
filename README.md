@@ -88,12 +88,12 @@ These were too easy to show v1's weaknesses, which is why the longer paper was a
 From the command line (no API key needed, no LLM calls):
 
 ```bash
-python eval/run_evaluation.py --pdf eval/consciousness.pdf --dataset eval/dataset_consciousness.json --k 4 --mode hybrid
-python eval/run_evaluation.py --pdf eval/attention.pdf --dataset eval/dataset_attention.json --k 4 --mode hybrid
-python eval/run_evaluation.py --pdf eval/Nurpur_Small_Book.pdf --k 1 --mode hybrid
+python eval/run_evaluation.py --pdf eval/consciousness.pdf --dataset eval/dataset_consciousness.json --k 4
+python eval/run_evaluation.py --pdf eval/attention.pdf --dataset eval/dataset_attention.json --k 4
+python eval/run_evaluation.py --pdf eval/Nurpur_Small_Book.pdf --k 1
 ```
 
-`--mode` is `vector` (v1), `filtered` or `hybrid` (v2, used by the app). The app's mode can be changed with `RETRIEVAL_MODE` in `.env`.
+Add `--mode` to compare versions: `vector` (v1), `filtered` or `hybrid` (v2, the default). The app's mode can be changed with `RETRIEVAL_MODE` in `.env`.
 
 The papers are not included in this repository. Download them from arXiv ([2308.08708](https://arxiv.org/abs/2308.08708), [1706.03762](https://arxiv.org/abs/1706.03762)) and save them as `eval/consciousness.pdf` and `eval/attention.pdf`.
 
@@ -156,7 +156,7 @@ docuchat-ai/
 │   ├── dataset_attention.json   # questions + expected pages for the Transformer paper
 │   ├── dataset_consciousness.json               # 32 answerable questions
 │   ├── dataset_consciousness_unanswerable.json  # 8 questions the paper cannot answer
-│   ├── *report_consciousness_k4*.json           # saved results behind the before/after table
+│   ├── report_consciousness_k4_*.json           # saved results behind the before/after table
 │   ├── datasets.json            # maps each document hash to its question set
 │   └── run_evaluation.py        # command-line evaluation
 ├── tests/

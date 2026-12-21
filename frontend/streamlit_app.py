@@ -1,3 +1,5 @@
+"""Streamlit UI: chat with a PDF, and see how retrieval was evaluated."""
+import html
 import json
 import os
 from pathlib import Path
@@ -14,7 +16,7 @@ TECH_STACK = [
     "ChromaDB", "MiniLM embeddings", "BM25", "Gemini",
 ]
 VERSIONS = [
-    ("v1: embeddings only", "v1_report_consciousness_k4.json"),
+    ("v1: embeddings only", "report_consciousness_k4_vector.json"),
     ("+ reference-list filter", "report_consciousness_k4_filtered.json"),
     ("v2: + BM25 hybrid search", "report_consciousness_k4_hybrid.json"),
 ]
@@ -63,11 +65,27 @@ def friendly_error(action: str, exc: requests.RequestException) -> None:
     st.error(f"{action} failed. {detail or exc}")
 
 
-if "messages" not in st.session_state:
-    st.session_state.messages = []
+def upload_document(uploaded) -> None:
+    try:
+        response = requests.post(
+            f"{API_URL}/documents",
+            files={"file": (uploaded.name, uploaded.getvalue(), "application/pdf")},
+            timeout=300,
+        )
+        response.raise_for_status()
+        result = response.json()
+        st.session_state.document_id = result["document_id"]
+        st.session_state.document_name = uploaded.name
+        st.session_state.messages = []
+        if result["status"] == "already_exists":
+            st.info("Already processed. Ready to chat.")
+        else:
+            st.success(f"Ready! Split into {result['chunks']} sections.")
+    except requests.RequestException as exc:
+        friendly_error("Upload", exc)
 
-# ---------- Sidebar ----------
-with st.sidebar:
+
+def show_sidebar() -> None:
     st.markdown("### 📄 DocuChat AI")
     if backend_is_up():
         st.success("Backend connected", icon="✅")
@@ -78,23 +96,7 @@ with st.sidebar:
     uploaded = st.file_uploader("Text-based PDF, up to 15 MB", type=["pdf"], max_upload_size=15)
     if st.button("Process document", type="primary", disabled=uploaded is None):
         with st.spinner("Reading and indexing your PDF..."):
-            try:
-                response = requests.post(
-                    f"{API_URL}/documents",
-                    files={"file": (uploaded.name, uploaded.getvalue(), "application/pdf")},
-                    timeout=300,
-                )
-                response.raise_for_status()
-                result = response.json()
-                st.session_state.document_id = result["document_id"]
-                st.session_state.document_name = uploaded.name
-                st.session_state.messages = []
-                if result["status"] == "already_exists":
-                    st.info("Already processed. Ready to chat.")
-                else:
-                    st.success(f"Ready! Split into {result['chunks']} sections.")
-            except requests.RequestException as exc:
-                friendly_error("Upload", exc)
+            upload_document(uploaded)
 
     if st.session_state.get("document_id"):
         st.caption(f"Chatting with **{st.session_state.document_name}**")
@@ -102,29 +104,74 @@ with st.sidebar:
             st.session_state.messages = []
             st.rerun()
 
-# ---------- Main area ----------
-st.markdown(
-    """
-    <div class="hero">
-      <h1>Chat with your PDF</h1>
-      <p>Answers come only from your document, with the page they were found on.</p>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
 
 def show_sources(sources: list[dict]) -> None:
     pages = sorted({src["page"] for src in sources})
     label = "Source: page " if len(pages) == 1 else "Sources: pages "
     with st.expander(label + ", ".join(str(p) for p in pages)):
         for src in sources:
-            excerpt = src["excerpt"].replace("<", "&lt;").replace("\n", " ")
+            excerpt = html.escape(src["excerpt"]).replace("\n", " ")
             st.markdown(
                 f'<div class="source-card"><b>Page {src["page"]}</b><br>'
                 f"<span>{excerpt}...</span></div>",
                 unsafe_allow_html=True,
             )
+
+
+def answer_question(question: str) -> None:
+    try:
+        response = requests.post(
+            f"{API_URL}/ask",
+            json={
+                "question": question,
+                "document_id": st.session_state.document_id,
+                "k": TOP_K,
+            },
+            timeout=300,
+        )
+        response.raise_for_status()
+        result = response.json()
+        st.markdown(result["answer"])
+        if result["sources"]:
+            show_sources(result["sources"])
+        st.session_state.messages.append(
+            {"role": "assistant", "content": result["answer"], "sources": result["sources"]}
+        )
+    except requests.RequestException as exc:
+        friendly_error("Question", exc)
+
+
+def show_chat() -> None:
+    if not st.session_state.get("document_id"):
+        c1, c2, c3 = st.columns(3)
+        c1.markdown("**1. Upload**  \nAdd a PDF from the sidebar.")
+        c2.markdown("**2. Process**  \nIt is split and indexed for search.")
+        c3.markdown("**3. Ask**  \nGet answers with page references.")
+
+    history = st.container()
+    with history:
+        for message in st.session_state.messages:
+            with st.chat_message(message["role"]):
+                st.markdown(message["content"])
+                if message.get("sources"):
+                    show_sources(message["sources"])
+
+    question = st.chat_input(
+        "Ask a question about your document...",
+        disabled=not st.session_state.get("document_id"),
+    )
+
+    if not question:
+        return
+
+    st.session_state.messages.append({"role": "user", "content": question})
+    with history:
+        with st.chat_message("user"):
+            st.markdown(question)
+
+        with st.chat_message("assistant"):
+            with st.spinner("Searching the document..."):
+                answer_question(question)
 
 
 def show_comparison() -> None:
@@ -226,7 +273,9 @@ def show_evaluation() -> None:
     baseline = report["random_baseline"]
     st.markdown(f"**Results: {name}, k = {report['k']}**")
     if name != COMPARED_DOCUMENT or report["k"] != TOP_K:
-        st.caption(f"The table above is for {COMPARED_DOCUMENT} at k = {TOP_K}, so these scores will differ.")
+        st.caption(
+            f"The table above is for {COMPARED_DOCUMENT} at k = {TOP_K}, so these scores will differ."
+        )
     metrics = [
         (f"Precision@{report['k']}", "precision_at_k"),
         (f"Recall@{report['k']}", "recall_at_k"),
@@ -252,52 +301,24 @@ def show_evaluation() -> None:
     )
 
 
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
+with st.sidebar:
+    show_sidebar()
+
+st.markdown(
+    """
+    <div class="hero">
+      <h1>Chat with your PDF</h1>
+      <p>Answers come only from your document, with the page they were found on.</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
 chat_tab, eval_tab = st.tabs(["💬 Chat", "📊 Evaluation"])
-
 with chat_tab:
-    if not st.session_state.get("document_id"):
-        c1, c2, c3 = st.columns(3)
-        c1.markdown("**1. Upload**  \nAdd a PDF from the sidebar.")
-        c2.markdown("**2. Process**  \nIt is split and indexed for search.")
-        c3.markdown("**3. Ask**  \nGet answers with page references.")
-
-    history = st.container()
-    with history:
-        for message in st.session_state.messages:
-            with st.chat_message(message["role"]):
-                st.markdown(message["content"])
-                if message.get("sources"):
-                    show_sources(message["sources"])
-
-    question = st.chat_input(
-        "Ask a question about your document...",
-        disabled=not st.session_state.get("document_id"),
-    )
-
-    if question:
-        st.session_state.messages.append({"role": "user", "content": question})
-        with history:
-            with st.chat_message("user"):
-                st.markdown(question)
-
-            with st.chat_message("assistant"):
-                with st.spinner("Searching the document..."):
-                    try:
-                        response = requests.post(
-                            f"{API_URL}/ask",
-                            json={"question": question, "document_id": st.session_state.document_id, "k": TOP_K},
-                            timeout=300,
-                        )
-                        response.raise_for_status()
-                        result = response.json()
-                        st.markdown(result["answer"])
-                        if result["sources"]:
-                            show_sources(result["sources"])
-                        st.session_state.messages.append(
-                            {"role": "assistant", "content": result["answer"], "sources": result["sources"]}
-                        )
-                    except requests.RequestException as exc:
-                        friendly_error("Question", exc)
-
+    show_chat()
 with eval_tab:
     show_evaluation()
