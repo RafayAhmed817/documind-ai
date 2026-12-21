@@ -7,6 +7,7 @@ import streamlit as st
 
 API_URL = os.getenv("API_URL", "http://localhost:8000")
 TOP_K = 4  # passages retrieved per question (tuned with eval/run_evaluation.py)
+COMPARED_DOCUMENT = "Consciousness in AI"  # name in eval/datasets.json
 EVAL_DIR = Path(__file__).resolve().parents[1] / "eval"
 TECH_STACK = [
     "Python", "FastAPI", "Streamlit", "LangChain", "PyMuPDF",
@@ -203,7 +204,9 @@ def show_evaluation() -> None:
         st.info("Upload a PDF that has a question set from the sidebar first.")
         return
 
-    name = st.selectbox("Document", list(documents))
+    # Start on the paper used in the comparison above, so the numbers line up
+    names = sorted(documents, key=lambda doc_name: doc_name != COMPARED_DOCUMENT)
+    name = st.selectbox("Document", names)
     k = st.slider("k (chunks retrieved per question)", 1, 10, TOP_K)
     selected = (documents[name], k)
 
@@ -224,6 +227,9 @@ def show_evaluation() -> None:
 
     report = saved["report"]
     baseline = report["random_baseline"]
+    st.markdown(f"**Results: {name}, k = {report['k']}**")
+    if name != COMPARED_DOCUMENT or report["k"] != TOP_K:
+        st.caption(f"The table above is for {COMPARED_DOCUMENT} at k = {TOP_K}, so these scores will differ.")
     metrics = [
         (f"Precision@{report['k']}", "precision_at_k"),
         (f"Recall@{report['k']}", "recall_at_k"),
