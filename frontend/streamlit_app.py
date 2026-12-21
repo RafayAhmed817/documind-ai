@@ -102,9 +102,6 @@ with st.sidebar:
             st.session_state.messages = []
             st.rerun()
 
-    st.divider()
-    st.caption("Hybrid RAG · LangChain · ChromaDB · Gemini · FastAPI")
-
 # ---------- Main area ----------
 st.markdown(
     """
